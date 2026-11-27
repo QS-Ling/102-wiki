@@ -9,27 +9,43 @@
 :root[data-skin="arknights"] {
   --bg:#e7e9e8; --surface:#f8faf8; --surface-2:#dce0de; --ink:#202426;
   --muted:#536068; --dim:#5c686e; --line:#b8c0c2; --blue:#006d85;
-  --blue-soft:#006d85; --pink:#006d85; --wine:#292c2e;
+  --blue-soft:#1d7f96; --pink:#c24914; --wine:#292c2e;
   --ark-grid:rgba(89,105,111,.12); --ark-shadow:#c3c9c7;
   --ark-panel:#303335; --ark-surface:#292c2e; --ark-panel-line:#5d696f;
   --ark-cyan:#1eb8da; --ark-yellow:#f4d500; --ark-lime:#b7f34d; --ark-orange:#fa6826; --ark-highlight:#fa6826;
+  --ark-accent-amber:#9e6d00; --ark-accent-lime:#3b7a00;
 }
 :root[data-skin="arknights"][data-bs-theme="dark"] {
-  --bg:#191b1d; --surface:#292c2e; --surface-2:#303335; --ink:#f4f6f4;
-  --muted:#bcc4c7; --dim:#b2bcbf; --line:#5d696f; --blue:#36d1ee;
-  --blue-soft:#36d1ee; --pink:#36d1ee; --wine:#292c2e;
-  --ark-grid:rgba(131,149,157,.10); --ark-shadow:#111516; --ark-highlight:#e77a88; --ark-server:#93a1a8;
+  --bg:#11161a; --surface:#1b2228; --surface-2:#242e36; --ink:#f2f6f8;
+  --muted:#b5c3cb; --dim:#8a9ba6; --line:#3b4a54; --blue:#36d1ee;
+  --blue-soft:#7ee3f5; --pink:#f4c63d; --wine:#171d23;
+  --ark-grid:rgba(120,156,174,.11); --ark-shadow:#090c0f;
+  --ark-panel:#161c22; --ark-surface:#11161a; --ark-panel-line:#40505b;
+  --ark-cyan:#22c7e5; --ark-yellow:#f4c63d; --ark-lime:#b7f34d; --ark-orange:#ff7a3d;
+  --ark-highlight:#e77a88; --ark-server:#93a6b2;
+  --ark-accent-amber:#f4c63d; --ark-accent-lime:#b7f34d;
 }
 :root[data-skin="arknights"] body {
   background:linear-gradient(var(--ark-grid) 1px,transparent 1px),linear-gradient(90deg,var(--ark-grid) 1px,transparent 1px),var(--bg);
   background-size:48px 48px;
 }
+:root[data-skin="arknights"][data-bs-theme="dark"] body {
+  background:
+    linear-gradient(var(--ark-grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--ark-grid) 1px,transparent 1px),
+    radial-gradient(ellipse 62% 46% at 88% 8%,rgba(54,209,238,.10),transparent 56%),
+    radial-gradient(ellipse 48% 42% at 8% 84%,rgba(244,198,61,.07),transparent 54%),
+    var(--bg);
+  background-size:48px 48px,48px 48px,100% 100%,100% 100%,100% 100%;
+}
 :root[data-skin="arknights"] body::before,
 :root[data-skin="arknights"] .signal-field { display:none; }
 :root[data-skin="arknights"] .topbar { border-bottom:1px solid var(--line); }
 :root[data-skin="arknights"] .brand { color:#f4f6f4; background:#303335; padding:10px 16px; }
-:root[data-skin="arknights"] .brand-mark { color:inherit; }
+:root[data-skin="arknights"][data-bs-theme="dark"] .brand { background:#171d23; border:1px solid var(--line); }
+:root[data-skin="arknights"] .brand-mark { color:var(--ark-yellow); }
 :root[data-skin="arknights"] .live-dot { background:var(--ark-cyan); box-shadow:none; animation:none; }
+:root[data-skin="arknights"][data-bs-theme="dark"] .live-dot { background:var(--ark-lime); box-shadow:0 0 10px rgba(183,243,77,.55); }
 :root[data-skin="arknights"] .hero {
   display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto auto;
   align-items:stretch; gap:24px 40px; min-height:0; margin:52px 0 64px; padding:0;
@@ -86,7 +102,12 @@
 :root[data-skin="arknights"] .carousel-control:disabled { opacity:.3; }
 :root[data-skin="arknights"] .carousel-control:is(:hover,:focus-visible) { background:var(--surface-2); outline:2px solid var(--blue); outline-offset:2px; }
 
-:root[data-skin="arknights"] .domain-link { min-height:190px; background:var(--surface); border:1px solid var(--line); transition:border-color .2s,color .2s,transform .25s var(--ease),box-shadow .2s; }
+:root[data-skin="arknights"] .domain-link { --ark-card-accent:var(--blue); min-height:190px; background:var(--surface); border:1px solid var(--line); border-top:2px solid color-mix(in srgb,var(--ark-card-accent) 68%,var(--line)); transition:border-color .2s,color .2s,transform .25s var(--ease),box-shadow .2s; }
+:root[data-skin="arknights"] .domain-link:nth-child(4n+2) { --ark-card-accent:var(--ark-accent-amber); }
+:root[data-skin="arknights"] .domain-link:nth-child(4n+3) { --ark-card-accent:var(--ark-accent-lime); }
+:root[data-skin="arknights"] .domain-link:nth-child(4n) { --ark-card-accent:var(--ark-highlight); }
+:root[data-skin="arknights"] .domain-link svg { color:var(--ark-card-accent); }
+:root[data-skin="arknights"] .domain-link small { color:var(--ark-card-accent); opacity:.92; }
 :root[data-skin="arknights"] .domain-link::before { inset:0; background:var(--ark-hover-blue,#006d85); opacity:0; transition:opacity .2s; }
 :root[data-skin="arknights"] .domain-link::after {
   content:"+"; width:40px; height:40px; top:auto; right:18px; bottom:18px; border:0;
@@ -161,7 +182,7 @@
 :root[data-skin="arknights"] .content-stack > .card { grid-column:1; display:block; background:var(--surface); margin:0; padding:34px 32px; border:1px solid var(--line); border-top:0; gap:32px; min-height:260px; scroll-margin-top:20px; }
 :root[data-skin="arknights"] .content-stack > .card::before { top:12px; left:12px; }
 :root[data-skin="arknights"] .content-stack > .card h2 { padding-top:12px; margin:0 0 26px; font-size:clamp(1.5rem,2.3vw,2rem); letter-spacing:-.025em; }
-:root[data-skin="arknights"] .scroll-meter { background:var(--ark-cyan); }
+:root[data-skin="arknights"] .scroll-meter { background:linear-gradient(90deg,var(--ark-cyan),var(--ark-yellow),var(--ark-highlight)); }
 @media(max-width:700px) {
   :root[data-skin="arknights"] .brand { padding:6px 8px; }
   :root[data-skin="arknights"] :is(.index-page,.yuna-home-layout) .hero { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto; min-height:0; padding:32px 0 44px; margin:0 0 32px; gap:28px; }
@@ -176,13 +197,14 @@
   :root[data-skin="arknights"] .hero-emblem { grid-column:1; grid-row:3; width:min(220px,70vw); margin:4px 0 0; justify-self:center; }
   :root[data-skin="arknights"] .emblem-frame { min-height:240px; }
   :root[data-skin="arknights"] .emblem-frame img { max-height:300px; }
-  :root[data-skin="arknights"] .domain-link { border:1px solid var(--line)!important; }
+  :root[data-skin="arknights"] .domain-link { border:1px solid var(--line)!important; border-top:2px solid color-mix(in srgb,var(--ark-card-accent) 72%,var(--line))!important; }
   :root[data-skin="arknights"] .external-services { padding:0; }
   :root[data-skin="arknights"] .content-stack > .card { padding:26px 18px; }
 }
-:root[data-skin="scarlet"] { --bg:#f8ece2; --surface:#fff8ee; --surface-2:#f0dfd8; --ink:#3b1723; --muted:#70505a; --dim:#775a62; --line:#b98e82; --blue:#a42141; --blue-soft:#8c2848; --pink:#aa3456; --wine:#65182f; --scarlet-gold:#926229; --scarlet-frame:#ae8153; }
-:root[data-skin="scarlet"][data-bs-theme="dark"] { --bg:#1c090f; --surface:#290f18; --surface-2:#3a1723; --ink:#fff1e9; --muted:#d5aab4; --dim:#b68b99; --line:#60303d; --blue:#f18ba1; --blue-soft:#f18ba1; --pink:#f28da6; --wine:#ce2b4a; --scarlet-gold:#dfbe82; --scarlet-frame:#c19a67; color-scheme:dark; }
+:root[data-skin="scarlet"] { --bg:#f8ece2; --surface:#fff8ee; --surface-2:#f0dfd8; --ink:#3b1723; --muted:#70505a; --dim:#775a62; --line:#b98e82; --blue:#a42141; --blue-soft:#8c2848; --pink:#926229; --wine:#65182f; --scarlet-gold:#926229; --scarlet-frame:#ae8153; }
+:root[data-skin="scarlet"][data-bs-theme="dark"] { --bg:#1c090f; --surface:#290f18; --surface-2:#3a1723; --ink:#fff1e9; --muted:#d5aab4; --dim:#b68b99; --line:#60303d; --blue:#f18ba1; --blue-soft:#e6a8b8; --pink:#dfbe82; --wine:#ce2b4a; --scarlet-gold:#dfbe82; --scarlet-frame:#c19a67; color-scheme:dark; }
 :root[data-skin="scarlet"] body { background:radial-gradient(ellipse at 90% 5%,rgba(150,43,83,.12),transparent 40%),var(--bg); }
+:root[data-skin="scarlet"][data-bs-theme="dark"] body { background:radial-gradient(ellipse at 88% 8%,rgba(206,43,74,.20),transparent 46%),radial-gradient(ellipse at 12% 85%,rgba(223,190,130,.08),transparent 48%),var(--bg); }
 :root[data-skin="scarlet"] body::before { background-image:none; }
 :root[data-skin="scarlet"] body.index-page::before { background-image:url('scarlet/scarlet-clock.svg'),url('scarlet/scarlet-knives.svg'); background-repeat:no-repeat; background-position:right -65px top -85px,left -40px bottom 24px; background-size:320px 320px,240px 240px; mask-image:none; opacity:.22; }
 :root[data-skin="scarlet"] .signal-field { display:none; }
@@ -280,8 +302,12 @@
 @media(prefers-contrast:more), (prefers-reduced-transparency:reduce), (forced-colors:active) { :root[data-skin="scarlet"] body.index-page::before { background-image:none; } }
 :root[data-skin="arknights"] .content-stack > .card code,
 :root[data-skin="scarlet"] .content-stack > .card code { color:var(--blue-soft); background:var(--surface-2); }
-/* The native 102 reading area keeps its editorial grid and gives dense tables room. */
+/* Keep scroll rendering inexpensive on the two large homepage panels. */
+:root:is(:not([data-skin]),[data-skin="102"]) .index-page :is(.domain-grid,.external-services) {
+  box-shadow:none;
+}
 :root[data-skin="102"][data-bs-theme="light"] .index-page .button:is(:hover,:focus-visible):not(:disabled) { color:#fff; background:#65182f; }
+/* The native 102 reading area keeps its editorial grid and gives dense tables room. */
 :root[data-skin="102"] .index-page .content-stack > .card:not(.server-overview-section) { grid-template-columns:minmax(210px,.32fr) minmax(0,1fr); column-gap:clamp(36px,6vw,96px); padding:58px 0 66px; }
 :root[data-skin="102"] .index-page .content-stack > .card:not(.server-overview-section) > h2 { font-size:clamp(1.9rem,2.8vw,3rem); line-height:1.1; }
 :root[data-skin="102"] .index-page .content-stack > .card :is(p,li) { line-height:1.85; }
@@ -375,6 +401,10 @@
 /* Skin-aware, keyboard-operable appearance menus. Native select is the no-JS fallback. */
 .topbar { position:relative; z-index:30; }
 .skin-picker.picker-enhanced { position:relative; padding:0; }
+.homepage-account .homepage-action { box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; gap:7px; height:40px; margin:0; padding:0 10px; border:1px solid var(--line); border-radius:0; color:var(--ink); background:var(--surface); box-shadow:none; text-decoration:none; text-transform:none; letter-spacing:normal; white-space:nowrap; font:700 .7rem Archivo,"Noto Sans SC",sans-serif; transition:background .2s,border-color .2s; }
+.homepage-action svg { width:15px; height:15px; flex-shrink:0; color:var(--blue); }
+.homepage-account .homepage-action:is(:hover,[aria-current="page"]) { color:var(--ink); background:var(--surface-2); border-color:var(--blue); box-shadow:none; }
+.homepage-action:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
 .picker-enhanced > :is(i,svg,span) { display:none; }
 .appearance-trigger { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:38px; padding:0 10px; border:0; color:var(--ink); background:var(--surface); font:inherit; cursor:pointer; }
 .appearance-trigger .appearance-value { min-width:4em; text-align:left; }
@@ -416,6 +446,7 @@
 :root[data-skin="arknights"] .content-stack > .card:not(.ark-table-section):hover,
 :root[data-skin="arknights"] .ark-table-section tbody tr:is(:hover,:focus-within) { --ink:#fff; --muted:#dcf1f6; --dim:#d1e9ef; --blue:#b4f1ff; --blue-soft:#b4f1ff; --pink:#b4f1ff; --line:rgba(210,240,248,.35); --surface-2:#005970; background:var(--ark-hover-blue,#006d85); }
 :root[data-skin="arknights"] .ark-content-rail { grid-column:2; display:grid; grid-template-rows:var(--ark-rows); min-width:0; background:#303335; }
+:root[data-skin="arknights"][data-bs-theme="dark"] .ark-content-rail { background:#141a20; border:1px solid var(--line); }
 @supports(grid-template-rows:subgrid) {
   :root[data-skin="arknights"] .ark-content-rail { grid-template-rows:subgrid; }
 }
@@ -428,7 +459,7 @@
 :root[data-skin="arknights"] .ark-rail-items a:focus-visible { outline:2px solid var(--ark-cyan); outline-offset:-3px; }
 :root[data-skin="arknights"] .content-stack > .card ul { counter-reset:ark-item; gap:0 32px; }
 :root[data-skin="arknights"] .content-stack > .card li { counter-increment:ark-item; padding:15px 0 15px 40px; color:var(--ink); border-color:var(--line); }
-:root[data-skin="arknights"] .content-stack > .card li::before { content:counter(ark-item,decimal-leading-zero); top:16px; width:auto; height:auto; background:none; color:var(--blue); font:800 .72rem/1.7 Archivo,sans-serif; }
+:root[data-skin="arknights"] .content-stack > .card li::before { content:counter(ark-item,decimal-leading-zero); top:16px; width:auto; height:auto; background:none; color:var(--ark-accent-amber); font:800 .72rem/1.7 Archivo,sans-serif; }
 :root[data-skin="arknights"] .content-stack > .card :is(p,li) { line-height:1.85; }
 :root[data-skin="arknights"] .content-stack > .card h3 { margin-top:26px; }
 @keyframes ark-enter { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
@@ -459,3 +490,444 @@
 :root[data-skin="arknights"][data-bs-theme="dark"] .section-kicker > span:last-child { color:var(--ark-highlight); }
 :root[data-skin="arknights"][data-bs-theme="dark"] .emblem-resource-id { border-color:var(--ark-highlight); }
 :root[data-skin="arknights"][data-bs-theme="dark"] .ark-rail-items a[aria-current] { box-shadow:inset -4px 0 var(--ark-highlight); }
+
+/* Scarlet 2.0: Gothic Cathedral Astrolabe, Royal Velvet & Burnished Gold. */
+:root[data-skin="scarlet2"] {
+  --bg:#f4ece4; --surface:#fcf8f3; --surface-2:#ebe0d6; --ink:#210c14;
+  --muted:#5e434d; --dim:#745762; --line:#c4a892; --blue:#8f1333;
+  --blue-soft:#731732; --pink:#b02046; --wine:#3e0819;
+  --scarlet-gold:#9a6d2a; --scarlet-frame:#b89158;
+  --sakuya-silver:#4a6078; --remilia-crimson:#9c1438;
+  --s2-velvet:#270813; --s2-velvet-deep:#14040a; --s2-ivory:#f8efe6;
+}
+:root[data-skin="scarlet2"][data-bs-theme="dark"] {
+  --bg:#0e0509; --surface:#180910; --surface-2:#240d17; --ink:#f8efe6;
+  --muted:#cfb5be; --dim:#ae909c; --line:#572e3e; --blue:#f08ca5;
+  --blue-soft:#f08ca5; --pink:#f49bb2; --wine:#b81d44;
+  --scarlet-gold:#e3c07b; --scarlet-frame:#c59e62;
+  --sakuya-silver:#a6bed6; --remilia-crimson:#e34b6f;
+  --s2-velvet:#220812; --s2-velvet-deep:#100308; --s2-ivory:#f8efe6;
+  color-scheme:dark;
+}
+:root[data-skin="scarlet2"] body {
+  background:
+    radial-gradient(ellipse 68% 48% at 86% 6%,rgba(156,20,56,.15),transparent 58%),
+    radial-gradient(ellipse 52% 42% at 10% 86%,rgba(74,96,120,.11),transparent 55%),
+    var(--bg);
+}
+:root[data-skin="scarlet2"][data-bs-theme="dark"] body {
+  background:
+    radial-gradient(ellipse 70% 50% at 85% 4%,rgba(184,29,68,.24),transparent 56%),
+    radial-gradient(ellipse 55% 45% at 8% 88%,rgba(166,190,214,.09),transparent 54%),
+    var(--bg);
+}
+:root[data-skin="scarlet2"] body::before { background-image:none; }
+:root[data-skin="scarlet2"] body.index-page::before {
+  background-image:url('scarlet2/astrolabe-rose.svg');
+  background-repeat:no-repeat;
+  background-position:right -180px top -140px;
+  background-size:660px 660px;
+  mask-image:none; opacity:.26;
+}
+:root[data-skin="scarlet2"][data-bs-theme="dark"] body.index-page::before { opacity:.32; }
+:root[data-skin="scarlet2"] .signal-field { display:none; }
+
+/* Ceremonial Topbar */
+:root[data-skin="scarlet2"] .topbar {
+  border-bottom:1px solid var(--scarlet-frame);
+  box-shadow:0 4px 0 -3px var(--bg),0 5px 0 -3px color-mix(in srgb,var(--scarlet-frame) 55%,transparent);
+}
+:root[data-skin="scarlet2"] .brand {
+  font-family:"Iowan Old Style","Palatino Linotype","Noto Serif SC","Songti SC",serif;
+  letter-spacing:.14em;
+}
+:root[data-skin="scarlet2"] .brand-mark { color:var(--scarlet-gold); }
+:root[data-skin="scarlet2"] .skin-picker,
+:root[data-skin="scarlet2"] .homepage-account .homepage-action {
+  border-color:color-mix(in srgb,var(--scarlet-frame) 72%,var(--line));
+  background:var(--surface);
+}
+:root[data-skin="scarlet2"] .appearance-menu {
+  border-color:var(--scarlet-frame);
+  box-shadow:0 16px 36px rgba(14,5,9,.28),inset 0 0 0 3px var(--surface),inset 0 0 0 4px color-mix(in srgb,var(--scarlet-frame) 35%,transparent);
+}
+:root[data-skin="scarlet2"] .appearance-option[aria-selected="true"] {
+  box-shadow:inset 3px 0 var(--scarlet-gold);
+}
+
+/* Grand Cathedral Hero */
+:root[data-skin="scarlet2"] .hero h1,
+:root[data-skin="scarlet2"] .guide-hero h1 {
+  font-family:"Iowan Old Style","Palatino Linotype","Noto Serif SC","Songti SC","SimSun",serif;
+  font-weight:700; letter-spacing:.035em;
+}
+:root[data-skin="scarlet2"] .eyebrow { color:var(--scarlet-gold); letter-spacing:.2em; }
+:root[data-skin="scarlet2"] .eyebrow::before { width:34px; height:1px; background:linear-gradient(90deg,var(--remilia-crimson),var(--scarlet-gold)); }
+:root[data-skin="scarlet2"] .index-page .hero {
+  isolation:isolate; position:relative;
+  border:1px solid var(--scarlet-frame); border-radius:4px;
+  padding:82px 72px 74px; margin-bottom:52px;
+  background:
+    url('scarlet2/astrolabe-rose.svg') right -90px center / 520px 520px no-repeat,
+    radial-gradient(circle at 82% 42%,rgba(156,20,56,.16),transparent 46%),
+    linear-gradient(135deg,#faf3eb 0%,#f3e6da 52%,#f9f1e8 100%);
+  box-shadow:
+    inset 0 0 0 8px var(--surface),
+    inset 0 0 0 9px color-mix(in srgb,var(--scarlet-frame) 65%,transparent),
+    inset 0 0 0 13px transparent,
+    0 28px 80px rgba(33,12,20,.14);
+}
+:root[data-skin="scarlet2"][data-bs-theme="dark"] .index-page .hero {
+  background:
+    url('scarlet2/astrolabe-rose.svg') right -90px center / 520px 520px no-repeat,
+    radial-gradient(circle at 82% 42%,rgba(201,36,70,.28),transparent 46%),
+    linear-gradient(135deg,#250914 0%,#15050b 55%,#220812 100%);
+  box-shadow:
+    inset 0 0 0 8px #15050b,
+    inset 0 0 0 9px color-mix(in srgb,var(--scarlet-frame) 60%,transparent),
+    0 32px 90px rgba(0,0,0,.55);
+}
+:root[data-skin="scarlet2"] .index-page .hero::after { content:none; }
+:root[data-skin="scarlet2"] .index-page .hero h1 { font-size:clamp(3.6rem,6.8vw,6.8rem); line-height:.98; }
+:root[data-skin="scarlet2"] .index-page .hero h1 em {
+  color:var(--remilia-crimson); -webkit-text-stroke:0; filter:none;
+  margin:14px 0 0; white-space:normal; font-style:italic; letter-spacing:.12em;
+}
+:root[data-skin="scarlet2"] .index-page .hero-index {
+  border-top:1px solid color-mix(in srgb,var(--scarlet-frame) 55%,transparent);
+  padding-top:14px; color:var(--sakuya-silver); letter-spacing:.12em;
+}
+/* Repurpose the injected .scarlet-hero-frame with bespoke 2.0 Gothic SVGs */
+:root[data-skin="scarlet2"] .index-page .scarlet-hero-frame {
+  display:block; position:absolute; inset:0; z-index:2; overflow:hidden; pointer-events:none;
+}
+:root[data-skin="scarlet2"] .scarlet-hero-frame::before,
+:root[data-skin="scarlet2"] .scarlet-hero-frame::after { display:none; }
+:root[data-skin="scarlet2"] .scarlet-frame-lace-top,
+:root[data-skin="scarlet2"] .scarlet-frame-lace-bottom { display:none; }
+:root[data-skin="scarlet2"] .scarlet-frame-corner-tl,
+:root[data-skin="scarlet2"] .scarlet-frame-corner-tr,
+:root[data-skin="scarlet2"] .scarlet-frame-corner-bl,
+:root[data-skin="scarlet2"] .scarlet-frame-corner-br {
+  width:112px; height:112px; background-image:url('scarlet2/gothic-arch-corner.svg');
+}
+:root[data-skin="scarlet2"] .scarlet-frame-crest {
+  width:320px; height:84px; top:4px; left:50%; transform:translateX(-50%);
+  background-image:url('scarlet2/remilia-crest.svg');
+}
+:root[data-skin="scarlet2"] .scarlet-frame-pendant {
+  width:280px; height:28px; bottom:10px; left:50%; transform:translateX(-50%);
+  background-image:url('scarlet2/silver-blade-divider.svg');
+}
+
+/* Gothic Lancet Arch Emblem (Sakuya's Horology Shrine) */
+:root[data-skin="scarlet2"] .index-page .hero-emblem { z-index:3; }
+:root[data-skin="scarlet2"] .index-page .emblem-frame {
+  transform:none; padding:26px 20px 22px;
+  border:2px solid var(--scarlet-frame);
+  border-radius:999px 999px 10px 10px;
+  background:
+    radial-gradient(circle at 50% 34%,rgba(197,158,98,.18),transparent 58%),
+    linear-gradient(180deg,#fffcf8 0%,#efe3d6 100%);
+  box-shadow:
+    inset 0 0 0 6px #faf3eb,
+    inset 0 0 0 7px color-mix(in srgb,var(--scarlet-frame) 65%,transparent),
+    0 18px 42px rgba(45,17,26,.14);
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s;
+}
+:root[data-skin="scarlet2"][data-bs-theme="dark"] .index-page .emblem-frame {
+  background:
+    radial-gradient(circle at 50% 38%,rgba(227,192,123,.22),transparent 58%),
+    linear-gradient(180deg,var(--s2-velvet) 0%,var(--s2-velvet-deep) 100%);
+  box-shadow:
+    inset 0 0 0 6px var(--s2-velvet-deep),
+    inset 0 0 0 7px color-mix(in srgb,var(--scarlet-gold) 65%,transparent),
+    0 20px 48px rgba(14,4,9,.4);
+}
+:root[data-skin="scarlet2"] .index-page .emblem-frame::before {
+  inset:12px; border-radius:999px 999px 6px 6px;
+  border:1px solid color-mix(in srgb,var(--sakuya-silver) 45%,transparent);
+  transform:none;
+}
+:root[data-skin="scarlet2"] .index-page .hero-emblem:hover .emblem-frame {
+  transform:translateY(-6px);
+  border-color:var(--scarlet-gold);
+  box-shadow:
+    inset 0 0 0 6px var(--surface),
+    inset 0 0 0 7px var(--scarlet-gold),
+    0 24px 52px rgba(45,17,26,.2);
+}
+:root[data-skin="scarlet2"][data-bs-theme="dark"] .index-page .hero-emblem:hover .emblem-frame {
+  border-color:#e3c07b;
+  box-shadow:
+    inset 0 0 0 6px var(--s2-velvet-deep),
+    inset 0 0 0 7px #e3c07b,
+    0 0 36px rgba(197,158,98,.28),
+    0 28px 60px rgba(14,4,9,.46);
+}
+:root[data-skin="scarlet2"] .index-page .hero-emblem figcaption {
+  margin-top:14px; text-align:center;
+  font-family:"Iowan Old Style","Palatino Linotype","Noto Serif SC",serif;
+  color:var(--scarlet-gold); letter-spacing:.12em;
+}
+
+/* Section Kicker with Silver-Blade Divider */
+:root[data-skin="scarlet2"] .section-kicker {
+  position:relative; padding-top:24px; margin-bottom:22px;
+  border-top:1px solid var(--scarlet-frame);
+  font-family:"Iowan Old Style","Palatino Linotype","Noto Serif SC",serif;
+  letter-spacing:.14em;
+}
+:root[data-skin="scarlet2"] .section-kicker::before {
+  content:""; position:absolute; top:-15px; left:50%; transform:translateX(-50%);
+  width:240px; height:28px;
+  background:var(--bg) url('scarlet2/silver-blade-divider.svg') center/contain no-repeat;
+  pointer-events:none;
+}
+:root[data-skin="scarlet2"] .section-kicker > span:last-child { color:var(--sakuya-silver); }
+
+/* Domain Directory: Octagonal Gilded Monolith Tablets */
+:root[data-skin="scarlet2"] .index-page .domain-grid.carousel-ready { border:0; background:transparent; box-shadow:none; }
+:root[data-skin="scarlet2"] .index-page .domain-grid .carousel-track { gap:16px; padding:10px 6px; grid-template-rows:repeat(2,168px); }
+:root[data-skin="scarlet2"] .index-page .domain-grid.carousel-ready .domain-link,
+:root[data-skin="scarlet2"] .yuna-home-layout .service-directory .domain-link {
+  min-height:168px; padding:22px 24px;
+  border:1px solid var(--scarlet-frame); border-radius:2px;
+  clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);
+  background:linear-gradient(160deg,var(--surface),color-mix(in srgb,var(--surface-2) 45%,var(--surface)));
+  box-shadow:inset 0 0 0 5px var(--surface),inset 0 0 0 6px color-mix(in srgb,var(--scarlet-frame) 35%,transparent);
+  transition:transform .28s var(--ease),border-color .25s,color .22s;
+}
+:root[data-skin="scarlet2"] :is(.index-page,.yuna-home-layout) .domain-link::before {
+  inset:0; opacity:0;
+  background:radial-gradient(circle at 85% 18%,rgba(184,29,68,.38),transparent 52%),linear-gradient(145deg,#3f091a,#16040b);
+  transition:opacity .26s var(--ease);
+}
+:root[data-skin="scarlet2"] :is(.index-page,.yuna-home-layout) .domain-link:is(:hover,:focus-visible)::before { opacity:1; }
+:root[data-skin="scarlet2"] :is(.index-page,.yuna-home-layout) .domain-link::after {
+  content:"❖"; width:auto; height:auto; right:20px; bottom:14px; border:0; transform:none;
+  color:var(--scarlet-gold); opacity:.85; font-size:.95rem;
+}
+:root[data-skin="scarlet2"] :is(.index-page,.yuna-home-layout) .domain-link:is(:hover,:focus-visible)::after {
+  content:"↗"; color:#e3c07b; transform:translate(2px,-2px);
+}
+:root[data-skin="scarlet2"] :is(.index-page,.yuna-home-layout) .domain-link strong {
+  font-family:"Iowan Old Style","Palatino Linotype","Noto Serif SC","Songti SC",serif;
+  font-size:1.06rem; letter-spacing:.04em;
+}
+:root[data-skin="scarlet2"] :is(.index-page,.yuna-home-layout) .domain-link svg { color:var(--sakuya-silver); }
+:root[data-skin="scarlet2"] :is(.index-page,.yuna-home-layout) .domain-link small {
+  padding:2px 8px; border:1px solid color-mix(in srgb,var(--scarlet-frame) 65%,transparent);
+  color:var(--scarlet-gold); letter-spacing:.1em;
+}
+:root[data-skin="scarlet2"] :is(.index-page,.yuna-home-layout) .domain-link:is(:hover,:focus-visible) {
+  color:#f8efe6; border-color:#e3c07b; transform:translateY(-3px);
+}
+:root[data-skin="scarlet2"] :is(.index-page,.yuna-home-layout) .domain-link:focus-visible { outline:2px solid var(--scarlet-gold); outline-offset:-3px; }
+:root[data-skin="scarlet2"] :is(.index-page,.yuna-home-layout) .domain-link:is(:hover,:focus-visible) :is(svg,small) { color:#e3c07b; border-color:#e3c07b; }
+:root[data-skin="scarlet2"] :is(.index-page,.yuna-home-layout) .domain-link:is(:hover,:focus-visible) :is(code,.domain-summary) { color:#dfd0d4; }
+
+/* External Services: Royal Velvet Gothic Arch Folios (Wax-Sealed Leather Cards) */
+:root[data-skin="scarlet2"] .index-page .external-services {
+  border:1px solid var(--scarlet-frame); border-radius:4px; padding:42px 36px;
+  background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface-2) 60%,var(--surface)));
+  box-shadow:inset 0 0 0 6px var(--surface),inset 0 0 0 7px color-mix(in srgb,var(--scarlet-frame) 48%,transparent);
+}
+:root[data-skin="scarlet2"] .index-page .external-services::before { content:none; }
+:root[data-skin="scarlet2"] .index-page .external-heading {
+  padding-bottom:24px; border-bottom:1px solid color-mix(in srgb,var(--scarlet-frame) 60%,transparent);
+}
+:root[data-skin="scarlet2"] .index-page .external-heading h2 {
+  font-family:"Iowan Old Style","Palatino Linotype","Noto Serif SC","Songti SC",serif;
+  font-size:clamp(2.4rem,3.8vw,4.2rem); line-height:1.1; letter-spacing:.05em;
+}
+:root[data-skin="scarlet2"] .index-page .external-heading .eyebrow::after { content:"  ❖"; color:var(--remilia-crimson); }
+:root[data-skin="scarlet2"] .index-page .external-grid .carousel-track { gap:24px; padding:12px 6px; }
+:root[data-skin="scarlet2"] .index-page .external-card {
+  aspect-ratio:4 / 3; min-height:0; height:auto; padding:26px 22px 16px;
+  color:var(--ink); border:1px solid var(--scarlet-frame); border-radius:14px 14px 4px 4px;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(184,145,88,.14),transparent 48%),
+    linear-gradient(160deg,#fffdf9 0%,#f3e8dc 100%);
+  box-shadow:
+    inset 0 0 0 5px #fcf8f3,
+    inset 0 0 0 6px color-mix(in srgb,var(--scarlet-frame) 48%,transparent),
+    0 10px 26px rgba(45,17,26,.08);
+  transition:transform .3s var(--ease),border-color .25s,box-shadow .3s,background .25s;
+}
+:root[data-skin="scarlet2"][data-bs-theme="dark"] .index-page .external-card {
+  color:#f8efe6; border-color:var(--scarlet-frame);
+  background:
+    radial-gradient(circle at 50% 0%,rgba(197,158,98,.2),transparent 46%),
+    radial-gradient(circle at 85% 92%,rgba(184,29,68,.22),transparent 52%),
+    linear-gradient(160deg,#2b0915 0%,#14040a 100%);
+  box-shadow:
+    inset 0 0 0 5px #17050c,
+    inset 0 0 0 6px color-mix(in srgb,#c59e62 55%,transparent),
+    0 14px 34px rgba(0,0,0,.38);
+}
+/* Fine Gold-Foil Bookbinding Filigree at top center */
+:root[data-skin="scarlet2"] .index-page .external-card::before {
+  content:""; position:absolute; top:10px; left:50%; transform:translateX(-50%);
+  width:108px; height:20px; border-radius:0; z-index:2;
+  background:url('scarlet2/folio-seal.svg') center/contain no-repeat;
+  border:0; box-shadow:none; opacity:.88;
+  transition:opacity .28s var(--ease),transform .28s var(--ease);
+}
+:root[data-skin="scarlet2"] .index-page .external-card::after {
+  content:"✦"; left:50%; right:auto; top:auto; bottom:4px; width:auto; height:auto;
+  border:0; border-radius:0; color:var(--scarlet-gold); font-size:10px; line-height:1;
+  transform:translateX(-50%); pointer-events:none;
+}
+:root[data-skin="scarlet2"] .index-page .external-card .external-card-top { min-height:36px; justify-content:space-between; }
+:root[data-skin="scarlet2"] .index-page .external-card .service-icon {
+  position:static; width:36px; height:36px; border-radius:2px;
+  color:var(--scarlet-gold); background:color-mix(in srgb,var(--scarlet-frame) 12%,var(--surface));
+  border-color:color-mix(in srgb,var(--scarlet-frame) 55%,transparent);
+}
+:root[data-skin="scarlet2"] .index-page .external-card .service-no { color:var(--scarlet-gold); letter-spacing:.12em; }
+:root[data-skin="scarlet2"] .index-page .external-card .service-body { margin:10px 0 6px; }
+:root[data-skin="scarlet2"] .index-page .external-card .service-body strong {
+  padding-left:0; font-family:"Iowan Old Style","Palatino Linotype","Noto Serif SC","Songti SC",serif;
+  font-size:1.32rem; letter-spacing:.04em; color:var(--ink);
+}
+:root[data-skin="scarlet2"] .index-page .external-card .service-summary { margin-top:6px; color:var(--muted); }
+:root[data-skin="scarlet2"] .index-page .external-card .service-access > span {
+  padding:2px 8px; color:var(--scarlet-gold);
+  background:color-mix(in srgb,var(--scarlet-frame) 10%,var(--surface));
+  border-color:color-mix(in srgb,var(--scarlet-frame) 48%,transparent);
+}
+:root[data-skin="scarlet2"] .index-page .external-card .service-foot {
+  padding-top:8px; border-color:color-mix(in srgb,var(--scarlet-frame) 40%,transparent);
+}
+:root[data-skin="scarlet2"] .index-page .external-card .service-foot code { color:var(--sakuya-silver); }
+:root[data-skin="scarlet2"] .index-page .external-card .service-foot > span { color:var(--remilia-crimson); }
+:root[data-skin="scarlet2"] .index-page .external-card:is(:hover,:focus-visible) {
+  color:var(--ink); border-color:var(--scarlet-gold); transform:translateY(-4px);
+  background:linear-gradient(160deg,#fffaf4 0%,#efe0d2 100%);
+  box-shadow:
+    inset 0 0 0 5px #fcf8f3,
+    inset 0 0 0 6px var(--scarlet-gold),
+    0 16px 36px rgba(45,17,26,.14);
+  outline:2px solid var(--scarlet-gold); outline-offset:2px;
+}
+:root[data-skin="scarlet2"][data-bs-theme="dark"] .index-page .external-card:is(:hover,:focus-visible) {
+  color:#fff5eb; border-color:#e3c07b;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(227,192,123,.24),transparent 46%),
+    linear-gradient(160deg,#380c1c 0%,#19050d 100%);
+  box-shadow:
+    inset 0 0 0 5px #1b060e,
+    inset 0 0 0 6px #e3c07b,
+    0 20px 44px rgba(14,4,9,.46),
+    0 0 28px rgba(184,29,68,.24);
+  outline-color:#e3c07b;
+}
+:root[data-skin="scarlet2"] .index-page .external-card:is(:hover,:focus-visible)::before {
+  opacity:1; transform:translateX(-50%) scale(1.04); box-shadow:none;
+}
+:root[data-skin="scarlet2"] .index-page .external-card:is(:hover,:focus-visible) .service-icon {
+  color:#fff5eb; background:var(--wine); border-color:var(--scarlet-gold);
+}
+:root[data-skin="scarlet2"][data-bs-theme="dark"] .index-page .external-card:is(:hover,:focus-visible) .service-icon {
+  color:#14040a; background:#e3c07b; border-color:#e3c07b;
+}
+
+/* Ceremonial Buttons & Tabs */
+:root[data-skin="scarlet2"] :is(.button,.guide-callout > a) {
+  color:var(--ink); background:var(--surface); border:1px solid var(--scarlet-frame); border-radius:2px;
+  font-family:"Iowan Old Style","Palatino Linotype","Noto Serif SC",serif; letter-spacing:.08em;
+  box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px color-mix(in srgb,var(--scarlet-frame) 42%,transparent);
+}
+:root[data-skin="scarlet2"] :is(.button,.guide-callout > a):is(:hover,:focus-visible) {
+  color:#f8efe6; background:linear-gradient(135deg,#5a0e25,#2e0714); border-color:#e3c07b;
+  box-shadow:inset 0 0 0 3px #3a0918,inset 0 0 0 4px #c59e62,0 8px 22px rgba(33,12,20,.25);
+  outline:2px solid var(--scarlet-gold); outline-offset:2px;
+}
+:root[data-skin="scarlet2"] .button:disabled { color:var(--muted); background:var(--surface-2); box-shadow:none; opacity:.6; cursor:not-allowed; }
+:root[data-skin="scarlet2"] .wiki-tab:is(:hover,:focus-visible,.active) { color:var(--ink); background:color-mix(in srgb,var(--surface-2) 82%,var(--pink)); box-shadow:inset 3px 0 var(--scarlet-gold); transform:none; }
+
+/* Voile Grimoire Reading Chapters & Royal Archive Tables */
+:root[data-skin="scarlet2"] .content-stack > .card { border-top:1px solid var(--scarlet-frame); }
+:root[data-skin="scarlet2"] .content-stack > .card code { color:var(--blue-soft); background:var(--surface-2); }
+:root[data-skin="scarlet2"] .index-page .content-stack { padding-bottom:68px; }
+:root[data-skin="scarlet2"] .index-page .content-stack > .card:not(.server-overview-section) {
+  grid-template-columns:minmax(200px,.32fr) minmax(0,1fr); column-gap:clamp(34px,6vw,90px); padding:52px 0 56px;
+}
+:root[data-skin="scarlet2"] .index-page .content-stack > .card::before { content:none; display:none; }
+:root[data-skin="scarlet2"] .index-page .content-stack > .card:not(.server-overview-section) > h2 {
+  padding-top:0; font-family:"Iowan Old Style","Palatino Linotype","Noto Serif SC","Songti SC",serif;
+  font-size:clamp(1.75rem,2.6vw,2.6rem); line-height:1.2; letter-spacing:.04em;
+}
+:root[data-skin="scarlet2"] .index-page .content-stack > .card :is(p,li) { line-height:1.88; }
+:root[data-skin="scarlet2"] .index-page .content-stack > .card li { padding:11px 0 11px 24px; border-color:color-mix(in srgb,var(--scarlet-frame) 35%,transparent); }
+:root[data-skin="scarlet2"] .index-page .content-stack > .card li::before { content:"❖"; top:12px; width:auto; height:auto; background:none; color:var(--scarlet-gold); font-size:.62rem; }
+:root[data-skin="scarlet2"] .content-stack > .server-overview-section { display:block; padding:54px 0 62px; border-bottom:0; }
+:root[data-skin="scarlet2"] .server-overview-section > h2 {
+  padding:0; margin:0 0 22px; font-family:"Iowan Old Style","Palatino Linotype","Noto Serif SC","Songti SC",serif;
+  font-size:clamp(2.1rem,3.1vw,3.1rem); line-height:1.2; letter-spacing:.04em;
+}
+:root[data-skin="scarlet2"] .server-overview-section > h3 {
+  margin:42px 0 10px; font-family:"Iowan Old Style","Palatino Linotype","Noto Serif SC","Songti SC",serif;
+  color:var(--scarlet-gold); font-size:1.22rem; letter-spacing:.06em;
+}
+:root[data-skin="scarlet2"] .server-overview-section > table {
+  display:table; width:100%; table-layout:fixed; white-space:normal; margin:16px 0 28px;
+  border-collapse:collapse; border:1px solid var(--scarlet-frame); border-bottom:2px solid var(--scarlet-gold);
+  background:var(--surface);
+}
+:root[data-skin="scarlet2"] .server-overview-section :is(th,td) { padding:14px 16px; text-align:left; overflow-wrap:anywhere; border-bottom:1px solid color-mix(in srgb,var(--scarlet-frame) 35%,transparent); }
+:root[data-skin="scarlet2"] .server-overview-section th {
+  color:var(--scarlet-gold); background:var(--surface-2); border-bottom:2px solid var(--scarlet-frame);
+  font-size:.7rem; letter-spacing:.12em; text-transform:uppercase;
+}
+:root[data-skin="scarlet2"][data-bs-theme="dark"] .server-overview-section th {
+  color:#e3c07b; background:#2b0815;
+}
+:root[data-skin="scarlet2"] .server-overview-section tbody tr { transition:background-color .18s ease; }
+:root[data-skin="scarlet2"] .server-overview-section tbody tr:is(:hover,:focus-within) {
+  background:color-mix(in srgb,var(--surface-2) 75%,var(--scarlet-frame));
+}
+:root[data-skin="scarlet2"] .server-overview-section tbody tr:is(:hover,:focus-within) td:first-child {
+  box-shadow:inset 4px 0 var(--remilia-crimson),inset 6px 0 var(--scarlet-gold);
+}
+:root[data-skin="scarlet2"] .server-overview-section tbody tr:last-child td { border-bottom:2px solid var(--scarlet-gold); }
+
+/* Royal Crest Footer */
+:root[data-skin="scarlet2"] .index-page .site-footer {
+  position:relative; gap:20px; padding-top:64px;
+  border-top:1px solid var(--scarlet-frame);
+  box-shadow:0 -4px 0 -3px var(--bg),0 -5px 0 -3px color-mix(in srgb,var(--scarlet-frame) 55%,transparent);
+  color:var(--muted);
+}
+:root[data-skin="scarlet2"] .index-page .site-footer::before {
+  content:""; position:absolute; top:-34px; left:50%; width:240px; height:64px;
+  transform:translateX(-50%);
+  background:var(--bg) url('scarlet2/remilia-crest.svg') center/contain no-repeat;
+  pointer-events:none;
+}
+:root[data-skin="scarlet2"] .scroll-meter { background:linear-gradient(90deg,var(--remilia-crimson),var(--scarlet-gold),var(--sakuya-silver)); }
+
+@media(max-width:700px) {
+  :root[data-skin="scarlet2"] body.index-page::before { background-position:right -150px top -120px; background-size:400px 400px; }
+  :root[data-skin="scarlet2"] .index-page .hero { padding:72px 24px 56px; background-size:320px 320px,auto,auto; }
+  :root[data-skin="scarlet2"] .index-page .hero h1 { font-size:clamp(2.8rem,13vw,4.8rem); }
+  :root[data-skin="scarlet2"] .scarlet-frame-corner-tl,
+  :root[data-skin="scarlet2"] .scarlet-frame-corner-tr,
+  :root[data-skin="scarlet2"] .scarlet-frame-corner-bl,
+  :root[data-skin="scarlet2"] .scarlet-frame-corner-br { width:68px; height:68px; }
+  :root[data-skin="scarlet2"] .scarlet-frame-crest { width:210px; height:56px; }
+  :root[data-skin="scarlet2"] .scarlet-frame-pendant { width:180px; height:20px; }
+  :root[data-skin="scarlet2"] .index-page .external-services { padding:24px 16px; }
+  :root[data-skin="scarlet2"] .index-page .content-stack > .card:not(.server-overview-section) { display:block; padding:36px 0 40px; }
+  :root[data-skin="scarlet2"] .content-stack > .server-overview-section { padding:40px 0 48px; }
+  :root[data-skin="scarlet2"] .server-overview-section :is(th,td) { padding:10px 8px; }
+  :root[data-skin="scarlet2"] .index-page .site-footer { padding-top:52px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  :root[data-skin="scarlet2"] :is(.emblem-frame,.domain-link,.domain-link::before,.external-card,.external-card::before,.server-overview-section tbody tr) { transition:none !important; }
+  :root[data-skin="scarlet2"] :is(.hero-emblem:hover .emblem-frame,.domain-link:hover,.external-card:hover) { transform:none !important; }
+}
+@media(prefers-contrast:more), (prefers-reduced-transparency:reduce), (forced-colors:active) {
+  :root[data-skin="scarlet2"] body.index-page::before { background-image:none; }
+}

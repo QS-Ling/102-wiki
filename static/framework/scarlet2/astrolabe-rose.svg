@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c92446" stop-opacity=".22"/>
+      <stop offset="55%" stop-color="#b89158" stop-opacity=".08"/>
+      <stop offset="100%" stop-color="#b89158" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="300" cy="300" r="290" fill="url(#moonGlow)"/>
+  <!-- Outer Astrolabe & Cathedral Rose Rings -->
+  <circle cx="300" cy="300" r="278" stroke="#c59e62" stroke-width="1.4" stroke-opacity=".6"/>
+  <circle cx="300" cy="300" r="268" stroke="#c59e62" stroke-width=".8" stroke-dasharray="4 6" stroke-opacity=".55"/>
+  <circle cx="300" cy="300" r="236" stroke="#c59e62" stroke-width="1.2" stroke-opacity=".55"/>
+  <circle cx="300" cy="300" r="190" stroke="#9db8cf" stroke-width="1" stroke-opacity=".45"/>
+  <circle cx="300" cy="300" r="134" stroke="#c59e62" stroke-width="1.2" stroke-opacity=".5"/>
+  <circle cx="300" cy="300" r="78" stroke="#c59e62" stroke-width="1" stroke-dasharray="2 5" stroke-opacity=".55"/>
+  <circle cx="300" cy="300" r="26" stroke="#c92446" stroke-width="1.4" stroke-opacity=".7"/>
+  <!-- 12-Hour Radial Spokes & Gothic Petals -->
+  <g stroke="#c59e62" stroke-width=".9" stroke-opacity=".48">
+    <line x1="300" y1="22" x2="300" y2="578"/>
+    <line x1="22" y1="300" x2="578" y2="300"/>
+    <line x1="103" y1="103" x2="497" y2="497"/>
+    <line x1="497" y1="103" x2="103" y2="497"/>
+    <line x1="161" y1="59" x2="439" y2="541"/>
+    <line x1="439" y1="59" x2="161" y2="541"/>
+    <line x1="59" y1="161" x2="541" y2="439"/>
+    <line x1="541" y1="161" x2="59" y2="439"/>
+  </g>
+  <!-- Gothic Pointed Rose Petals (8-fold symmetry) -->
+  <g stroke="#c59e62" stroke-width="1.15" stroke-opacity=".55">
+    <path d="M300 64 Q334 150 300 236 Q266 150 300 64Z"/>
+    <path d="M300 536 Q334 450 300 364 Q266 450 300 536Z"/>
+    <path d="M64 300 Q150 266 236 300 Q150 334 64 300Z"/>
+    <path d="M536 300 Q450 266 364 300 Q450 334 536 300Z"/>
+    <path d="M133 133 Q214 166 254 254 Q166 214 133 133Z"/>
+    <path d="M467 133 Q434 214 346 254 Q386 166 467 133Z"/>
+    <path d="M133 467 Q166 386 254 346 Q214 434 133 467Z"/>
+    <path d="M467 467 Q386 434 346 346 Q434 386 467 467Z"/>
+  </g>
+  <!-- Sakuya Silver Octagram -->
+  <g stroke="#9db8cf" stroke-width="1.1" stroke-opacity=".52">
+    <polygon points="300,110 348,252 490,300 348,348 300,490 252,348 110,300 252,252"/>
+    <rect x="205" y="205" width="190" height="190" transform="rotate(45 300 300)"/>
+  </g>
+  <!-- Clock Hands (Frozen at Scarlet Midnight 11:58) -->
+  <g stroke="#c59e62" stroke-linecap="round">
+    <line x1="300" y1="300" x2="270" y2="165" stroke-width="2.6" stroke-opacity=".75"/>
+    <line x1="300" y1="300" x2="292" y2="86" stroke-width="1.6" stroke-opacity=".85"/>
+    <polygon points="300,286 307,300 300,314 293,300" fill="#c92446" fill-opacity=".8" stroke="none"/>
+  </g>
+  <!-- Cardinal Roman-Style Diamond Markers -->
+  <g fill="#c59e62" fill-opacity=".72">
+    <polygon points="300,30 307,42 300,54 293,42"/>
+    <polygon points="300,546 307,558 300,570 293,558"/>
+    <polygon points="30,300 42,293 54,300 42,307"/>
+    <polygon points="546,300 558,293 570,300 558,307"/>
+  </g>
+</svg>

@@ -2,10 +2,10 @@
   if (window.yunaAppearance) return;
   window.yunaAppearance = { version: '2026-11' };
   document.body.classList.add('yuna-app');
-  const controls = "<div class=\"appearance-controls\"><label class=\"skin-picker\"><i data-lucide=\"palette\" aria-hidden=\"true\"></i><span>明暗</span><select data-theme-select aria-label=\"选择显示模式\"><option value=\"system\">跟随系统</option><option value=\"light\">浅色</option><option value=\"dark\">深色</option></select></label><label class=\"skin-picker skin-picker--style\"><i data-lucide=\"swatch-book\" aria-hidden=\"true\"></i><span>皮肤</span><select data-skin-select aria-label=\"选择视觉皮肤\"><option value=\"102\">102</option><option value=\"arknights\">明日方舟</option><option value=\"scarlet\">红魔馆</option></select></label></div>";
+  const controls = "<div class=\"appearance-controls\"><label class=\"skin-picker\"><i data-lucide=\"palette\" aria-hidden=\"true\"></i><span>明暗</span><select data-theme-select aria-label=\"选择显示模式\"><option value=\"system\">跟随系统</option><option value=\"light\">浅色</option><option value=\"dark\">深色</option></select></label><label class=\"skin-picker skin-picker--style\"><i data-lucide=\"swatch-book\" aria-hidden=\"true\"></i><span>皮肤</span><select data-skin-select aria-label=\"选择视觉皮肤\"><option value=\"102\">102</option><option value=\"arknights\">明日方舟</option><option value=\"scarlet\">红魔馆</option><option value=\"scarlet2\">红魔馆2.0</option></select></label></div>";
   document.querySelectorAll('[data-appearance-controls]').forEach(host => { host.innerHTML = controls; });
   document.querySelectorAll('[data-theme-toggle]').forEach(button => { button.outerHTML = controls; });
-  const skinModes = ['102', 'arknights', 'scarlet'];
+  const skinModes = ['102', 'arknights', 'scarlet', 'scarlet2'];
   const applySkin = (value, persist = true) => {
     const skin = skinModes.includes(value) ? value : '102';
     document.documentElement.dataset.skin = skin;
